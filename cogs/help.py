@@ -24,11 +24,18 @@ class HelpCog(commands.Cog, name="Help"):
             color=0x00FFAA,
         )
         for cmd in commands:
-            # Hanya menampilkan command tingkat atas (bukan grup/sub‑command)
+            # Hanya tampilkan perintah yang bukan khusus admin
+            # Banyak admin command ditandai dengan default_permissions.administrator=True
+            # atau deskripsi yang diawali dengan "[Admin]". Kami menyaring keduanya.
+            if getattr(cmd, "default_permissions", None) and getattr(cmd.default_permissions, "administrator", False):
+                continue
+            if isinstance(cmd, app_commands.Command) and cmd.description and cmd.description.startswith("[Admin]"):
+                continue
             if isinstance(cmd, app_commands.Command):
                 name = f"/{cmd.name}"
                 desc = cmd.description or "Tidak ada deskripsi"
                 embed.add_field(name=name, value=desc, inline=False)
+            # Hanya menampilkan command tingkat atas (bukan grup/sub‑command)
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
 async def setup(bot: commands.Bot):

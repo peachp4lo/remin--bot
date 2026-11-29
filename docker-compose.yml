@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  remin:
+    build: .
+    container_name: remin-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Mount host database folder into container to preserve SQLite data permanently
+      - ./database:/app/database
+    environment:
+      - TZ=Asia/Jakarta

@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Create volume for persistent SQLite storage
-VOLUME ["/app/database"]
+
 
 # Command to run bot
 CMD ["python", "main.py"]
